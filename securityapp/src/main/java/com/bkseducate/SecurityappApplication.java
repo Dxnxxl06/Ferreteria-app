@@ -1,4 +1,4 @@
-package com.bkseducate.securityapp;
+package com.bkseducate;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -2,84 +2,40 @@ package com.bkseducate.domain.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "tools")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Tool {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
+
+    @Column(nullable = false)
     private String name;
+
     private String type;
-    private String status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ToolStatus status = ToolStatus.AVAILABLE;
+
+    @Column(length = 500)
     private String description;
-    private String providerId; 
+
+    private String providerId;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal pricePerDay;
 
-    public Tool (String id, String name, String type, String status, String description, String providerId , BigDecimal pricePerDay) {
-        this.id = id;
-        this.name = name;
-        this.type = type;
-        this.status = status;
-        this.description = description;
-        this.providerId = providerId;
-        this.pricePerDay = pricePerDay;
-    }
-
-    public Tool () {
-
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getProviderId() {
-        return providerId;
-    }
-
-    public void setProviderId(String providerId) {
-        this.providerId = providerId;
-    }
-
-    public BigDecimal getPricPerDay() {
-        return pricePerDay;
-    }
-
-    public void setPricPerDay(BigDecimal pricePerDay) {
-        this.pricePerDay = pricePerDay;
-    }
-
-    
+    /** Bloqueo optimista: evita que dos clientes alquilen la misma herramienta a la vez. */
+    @Version
+    private Long version;
 }

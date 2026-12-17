@@ -2,55 +2,28 @@ package com.bkseducate.domain.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "damage_reports")
+@Getter
+@Setter
+@NoArgsConstructor
 public class DamageReport {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
-    private String rentalId;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Rental rental;
+
+    @Column(nullable = false, length = 500)
     private String damageDescription;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal damageCost;
-
-    public DamageReport(String id, String rentalId, String damageReport, BigDecimal damageCost, String damageDescription) {
-        this.id = id;
-        this.rentalId = rentalId;
-        this.damageCost = damageCost;
-        this.damageDescription = damageDescription;
-
-    }
-
-    public DamageReport(){
-
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getRentalId() {
-        return rentalId;
-    }
-
-    public void setRentalId(String rentalId) {
-        this.rentalId = rentalId;
-    }
-
-    public String getDamageDescription() {
-        return damageDescription;
-    }
-
-    public void setDamageDescription(String damageDescription) {
-        this.damageDescription = damageDescription;
-    }
-
-    public BigDecimal getDamageCost() {
-        return damageCost;
-    }
-
-    public void setDamageCost(BigDecimal damageCost) {
-        this.damageCost = damageCost;
-    }
-
-    
 }
